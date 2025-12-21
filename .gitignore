@@ -1,0 +1,41 @@
+# Environment variables (API keys)
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output files (optional - uncomment if you don't want to commit generated files)
+# out/
+# *.xlsx
+# *.pptx
+# *.json
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+

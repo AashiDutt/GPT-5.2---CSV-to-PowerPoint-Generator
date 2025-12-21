@@ -1,0 +1,240 @@
+{
+  "charts": [
+    {
+      "id": "ch1_engagement",
+      "kind": "line",
+      "title": "Engagement Growth & Retention (Weekly)",
+      "x_metric": "week_start",
+      "series": [
+        {
+          "name": "Total Attendees",
+          "metric": "total_attendees"
+        },
+        {
+          "name": "Returning Members",
+          "metric": "returning_members"
+        },
+        {
+          "name": "New Members",
+          "metric": "new_members"
+        }
+      ],
+      "anchor": "A2"
+    },
+    {
+      "id": "ch2_quality",
+      "kind": "line",
+      "title": "Experience Quality (Satisfaction vs Issues)",
+      "x_metric": "week_start",
+      "series": [
+        {
+          "name": "Satisfaction (1\u201310)",
+          "metric": "satisfaction_score_1_10"
+        },
+        {
+          "name": "Issues Reported",
+          "metric": "issues_reported"
+        }
+      ],
+      "anchor": "A20"
+    },
+    {
+      "id": "ch3_ops",
+      "kind": "line",
+      "title": "Operational Efficiency (Return Rate, Setup, Build)",
+      "x_metric": "week_start",
+      "series": [
+        {
+          "name": "Tool Return Rate (%)",
+          "metric": "tool_return_rate_pct"
+        },
+        {
+          "name": "Avg Setup Time (min)",
+          "metric": "avg_setup_time_min"
+        },
+        {
+          "name": "Avg Build Time (min)",
+          "metric": "avg_build_time_min"
+        }
+      ],
+      "anchor": "A38"
+    },
+    {
+      "id": "ch4_runway",
+      "kind": "line",
+      "title": "Runway Signals (Parts Inventory & Battery Health)",
+      "x_metric": "week_start",
+      "series": [
+        {
+          "name": "Parts Inventory Index (0\u2013100)",
+          "metric": "parts_inventory_index_0_100"
+        },
+        {
+          "name": "Battery Health Index (0\u2013100)",
+          "metric": "battery_health_index_0_100"
+        }
+      ],
+      "anchor": "A56"
+    }
+  ],
+  "slides": [
+    {
+      "title": "Makerspace Club Update (Apr\u2013Sep 2025)",
+      "chart_id": "ch1_engagement",
+      "bullets": [
+        {
+          "text": "Period 2025-04-01\u21922025-09-30 spans 27 weekly rows.",
+          "citations": [
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "New members grew 3\u21925 (+66.7%); avg 4.41/week.",
+          "citations": [
+            "Model!C2:C28"
+          ]
+        },
+        {
+          "text": "Total attendees rose 23\u219226 (+13.0%); avg 26.07.",
+          "citations": [
+            "Model!E2:E28"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Engagement Growth & Retention",
+      "chart_id": "ch1_engagement",
+      "bullets": [
+        {
+          "text": "Returning members 20\u219221 (+5.0%); avg 21.67/week.",
+          "citations": [
+            "Model!D2:D28"
+          ]
+        },
+        {
+          "text": "New members avg 4.41/week; attendees avg 26.07/week.",
+          "citations": [
+            "Model!C2:C28",
+            "Model!E2:E28"
+          ]
+        },
+        {
+          "text": "Avg mix: 21.67 returning + 4.41 new = 26.07.",
+          "citations": [
+            "Model!C2:C28",
+            "Model!D2:D28",
+            "Model!E2:E28"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Participation Output: Projects",
+      "chart_id": null,
+      "bullets": [
+        {
+          "text": "Projects started increased 5\u21929 (+80.0%); avg 6.41.",
+          "citations": [
+            "Model!F2:F28"
+          ]
+        },
+        {
+          "text": "Projects completed increased 2\u21925 (+150.0%); avg 3.59.",
+          "citations": [
+            "Model!G2:G28"
+          ]
+        },
+        {
+          "text": "Avg weekly: 6.41 starts vs 3.59 completions.",
+          "citations": [
+            "Model!F2:F28",
+            "Model!G2:G28"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experience Quality Signals",
+      "chart_id": "ch2_quality",
+      "bullets": [
+        {
+          "text": "Satisfaction tracked 1\u201310 weekly across 27 sessions.",
+          "citations": [
+            "Model!M2:M28",
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "Issues recorded weekly; 27 data points for Apr\u2013Sep.",
+          "citations": [
+            "Model!L2:L28",
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "Quality trend uses 1\u201310 satisfaction and issues count.",
+          "citations": [
+            "Model!M2:M28",
+            "Model!L2:L28"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Operational Efficiency",
+      "chart_id": "ch3_ops",
+      "bullets": [
+        {
+          "text": "Tool return rate % tracked weekly; 27 observations.",
+          "citations": [
+            "Model!I2:I28",
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "Setup time (min) tracked weekly; 27 observations.",
+          "citations": [
+            "Model!J2:J28",
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "Build time (min) tracked weekly; 27 observations.",
+          "citations": [
+            "Model!K2:K28",
+            "Model!A2:A28"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Runway: Inventory & Battery Health",
+      "chart_id": "ch4_runway",
+      "bullets": [
+        {
+          "text": "Parts inventory index 0\u2013100 tracked weekly; 27 observations.",
+          "citations": [
+            "Model!O2:O28",
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "Battery health index 0\u2013100 tracked weekly; 27 observations.",
+          "citations": [
+            "Model!P2:P28",
+            "Model!A2:A28"
+          ]
+        },
+        {
+          "text": "Restock and maintenance events logged weekly; 27 observations.",
+          "citations": [
+            "Model!Q2:Q28",
+            "Model!R2:R28",
+            "Model!A2:A28"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Core dependencies for GPT-5.2 Structured Outputs Demo
+# Data manipulation
+pandas>=2.0.0
+
+# Excel manipulation with formulas and charts
+openpyxl>=3.1.0
+
+# PowerPoint generation with embedded charts
+python-pptx>=0.6.21
+
+# API calls to OpenRouter
+requests>=2.31.0
+
+# Schema validation (Structured Outputs)
+pydantic>=2.0.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Web UI
+gradio>=4.0.0
+streamlit>=1.28.0
+
+# Image handling for PowerPoint preview
+Pillow>=10.0.0
+
+# Optional: For better PowerPoint preview (install if needed)
+# aspose-slides>=23.0.0  # Commercial library - provides high-quality slide previews
+
