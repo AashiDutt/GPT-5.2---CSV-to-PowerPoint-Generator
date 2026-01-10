@@ -275,6 +275,100 @@ This unlocks:
 
 ---
 
+## 🛡️ CSV Schema Validation Agent
+
+### Overview
+
+This project includes a **CSV Schema Validation Agent** that ensures all CSV files have a clear, well-defined schema before allowing code modifications. This prevents issues with unclear or malformed data that could lead to bugs or incorrect behavior.
+
+### Why Validation Matters
+
+Bad CSV data can cause:
+- Runtime errors in the pipeline
+- Incorrect charts and slides
+- Missing or malformed output
+- Wasted API tokens on invalid data
+
+The validation agent **blocks code modifications** until CSV schemas are fixed, ensuring high-quality inputs.
+
+### Quick Validation
+
+```bash
+# Validate a specific CSV file
+python csv_schema_validator.py kpis.csv
+
+# Validate all CSVs in project
+python .claude/csv_validation_hook.py
+```
+
+### What Gets Validated
+
+The agent checks:
+- ✅ File structure (minimum rows, columns)
+- ✅ Column naming (unique, valid, meaningful)
+- ✅ Required columns (date/time or identifiers)
+- ✅ Data types and consistency
+- ✅ Data quality (missing values < 80%)
+- ✅ Variance (no all-same-value columns)
+
+### Example Output
+
+```
+CSV SCHEMA VALIDATION REPORT
+======================================================================
+
+✓ VALIDATION PASSED
+
+The CSV schema is clear and well-defined.
+Code modifications can proceed.
+
+SCHEMA ANALYSIS:
+Column: month
+  Type: date
+  Non-null: 12 (100.0%)
+  Unique values: 12
+  Sample: ['2025-01', '2025-02', '2025-03']
+```
+
+### Validation Rules
+
+**Critical (Must Pass):**
+1. At least 2 rows (header + data)
+2. At least 2 columns
+3. Unique, non-empty column names
+4. At least one date/time OR identifier column
+5. Less than 80% missing data per column
+
+**Warnings:**
+- No numeric columns
+- Columns with no variance
+- Inconsistent naming conventions
+
+### Fixing Common Errors
+
+**Error: No date/time column**
+```csv
+# Add a date column
+month,revenue,cost
+2025-01,1000,500
+2025-02,1100,550
+```
+
+**Error: Duplicate column names**
+```csv
+# Make column names unique
+date,value1,value2,total  # Not: date,value,value,total
+```
+
+**Error: High missing data**
+```csv
+# Remove or fill columns with >80% missing values
+```
+
+See [.claude/CSV_SCHEMA_AGENT.md](.claude/CSV_SCHEMA_AGENT.md) for complete documentation.
+
+---
+
 ## 🔧 Customization
 
 ### Use a Different Model
@@ -309,15 +403,21 @@ Then add to `allowed_ranges` so the model can reference it.
 
 ```
 GPT5_2/
-├── App.py                  # Main pipeline: CSV → Excel → JSON plan → PPTX
-├── kpis.csv                # Example input data
-├── requirements.txt        # Python dependencies
-├── env.example             # Template for API keys (copy to .env)
-├── README.md               # This file
+├── app.py                      # Main pipeline: CSV → Excel → JSON plan → PPTX
+├── csv_schema_validator.py    # CSV schema validation agent
+├── test_csv_validator.py      # Validation agent test suite
+├── .claude/
+│   ├── csv_validation_hook.py # Pre-edit validation hook
+│   └── CSV_SCHEMA_AGENT.md    # Complete agent documentation
+├── kpis.csv                    # Example input data (validated)
+├── makerspace_fun.csv          # Example input data (validated)
+├── requirements.txt            # Python dependencies
+├── env.example                 # Template for API keys (copy to .env)
+├── README.md                   # This file
 └── out/
     ├── investor_update.xlsx
     ├── investor_update.pptx
-    └── plan.json           # Schema-locked output from GPT-5.2
+    └── plan.json               # Schema-locked output from GPT-5.2
 ```
 
 ---
